@@ -1,0 +1,20 @@
+[
+  {
+    "id": 10,
+    "title": "Victorian Mansion",
+    "image": "https://images.unsplash.com/photo-1518780664697-55e3ad937233?w=400",
+    "price": 1200000,
+    "status": "available",
+    "description": "Beautiful Victorian mansion with original features",
+    "location": "Historic District"
+  },
+  {
+    "id": 11,
+    "title": "Modern Loft",
+    "image": "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=400",
+    "price": 450000,
+    "status": "pending",
+    "description": "Sleek modern loft in the city center",
+    "location": "Downtown"
+  }
+]

@@ -1,135 +1,286 @@
-# Turborepo starter
+# Property List Dynamic UI - Agile Development Quick Refresh
 
-This Turborepo starter is maintained by the Turborepo core team.
+A comprehensive property listing application demonstrating agile development practices including TDD, CDD, Dynamic UI, automated testing, and monorepo management.
 
-## Using this example
+## 🎯 Project Overview
 
-Run the following command:
+This project showcases 6 key development activities in one integrated application:
 
-```sh
-npx create-turbo@latest
-```
+- **Turborepo Monorepo**: Multi-package workspace management
+- **TDD (Test-Driven Development)**: Backend API with Jest + SuperTest
+- **CDD (Component-Driven Development)**: Reusable PropertyCard component
+- **Dynamic UI Approaches**: 4 different data rendering strategies
+- **Automated Testing**: Unit and integration tests
+- **API Development**: Node.js + Express backend
 
-## What's inside?
+## 🚀 Features
 
-This Turborepo includes the following packages/apps:
+### Dynamic UI Approaches
+- **State-Driven**: Interactive property management with add/remove
+- **JSON File**: Static data loaded from JSON configuration
+- **Config-Driven**: Properties defined in configuration objects
+- **API-Driven**: Real-time data fetched from backend API
 
-### Apps and Packages
+### Reusable Components
+- **PropertyCard**: Large and small variants with MUI styling
+- **PropertyListPage**: Tabbed interface showcasing all approaches
+- **Responsive Design**: Mobile-friendly layouts
 
-- `docs`: a [Next.js](https://nextjs.org/) app
-- `web`: another [Next.js](https://nextjs.org/) app
-- `@repo/ui`: a stub React component library shared by both `web` and `docs` applications
-- `@repo/eslint-config`: `eslint` configurations (includes `eslint-config-next` and `eslint-config-prettier`)
-- `@repo/typescript-config`: `tsconfig.json`s used throughout the monorepo
+### Backend API
+- **RESTful Endpoints**: `/api/properties` with proper response format
+- **Type Safety**: Shared TypeScript interfaces
+- **Test Coverage**: Comprehensive API testing
 
-Each package/app is 100% [TypeScript](https://www.typescriptlang.org/).
-
-### Utilities
-
-This Turborepo has some additional tools already setup for you:
-
-- [TypeScript](https://www.typescriptlang.org/) for static type checking
-- [ESLint](https://eslint.org/) for code linting
-- [Prettier](https://prettier.io) for code formatting
-
-### Build
-
-To build all apps and packages, run the following command:
+## 🏗️ Architecture
 
 ```
-cd my-turborepo
-
-# With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed (recommended)
-turbo build
-
-# Without [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation), use your package manager
-npx turbo build
-yarn dlx turbo build
-pnpm exec turbo build
+property-project/
+├── frontend/           # Next.js + React + MUI
+├── backend/            # Node.js + Express + TypeScript
+├── shared/             # TypeScript types and interfaces
+├── docs/               # How-To guides and documentation
+└── turbo.json          # Turborepo configuration
 ```
 
-You can build a specific package by using a [filter](https://turborepo.dev/docs/crafting-your-repository/running-tasks#using-filters):
+## 🛠️ Tech Stack
 
-```
-# With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed (recommended)
-turbo build --filter=docs
+### Frontend
+- **Next.js 16** - React framework
+- **TypeScript** - Type safety
+- **Material-UI** - Component library
+- **Axios** - HTTP client
+- **Jest + React Testing Library** - Component testing
 
-# Without [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation), use your package manager
-npx turbo build --filter=docs
-yarn exec turbo build --filter=docs
-pnpm exec turbo build --filter=docs
-```
+### Backend
+- **Node.js + Express** - API server
+- **TypeScript** - Type safety
+- **Jest + SuperTest** - API testing
+- **CORS** - Cross-origin support
 
-### Develop
+### Development Tools
+- **Turborepo** - Monorepo management and build orchestration
+- **ESLint** - Code linting
+- **Prettier** - Code formatting
 
-To develop all apps and packages, run the following command:
+## 🚀 Getting Started
 
-```
-cd my-turborepo
+### Prerequisites
+- Node.js 18+
+- npm 11+
 
-# With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed (recommended)
-turbo dev
+### Installation
 
-# Without [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation), use your package manager
-npx turbo dev
-yarn exec turbo dev
-pnpm exec turbo dev
-```
-
-You can develop a specific package by using a [filter](https://turborepo.dev/docs/crafting-your-repository/running-tasks#using-filters):
-
-```
-# With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed (recommended)
-turbo dev --filter=web
-
-# Without [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation), use your package manager
-npx turbo dev --filter=web
-yarn exec turbo dev --filter=web
-pnpm exec turbo dev --filter=web
+1. **Clone and install dependencies:**
+```bash
+git clone <repository-url>
+cd property-project
+npm install
 ```
 
-### Remote Caching
+2. **Start development servers:**
+```bash
+# Start all services (frontend + backend)
+npm run dev
 
-> [!TIP]
-> Vercel Remote Cache is free for all plans. Get started today at [vercel.com](https://vercel.com/signup?/signup?utm_source=remote-cache-sdk&utm_campaign=free_remote_cache).
-
-Turborepo can use a technique known as [Remote Caching](https://turborepo.dev/docs/core-concepts/remote-caching) to share cache artifacts across machines, enabling you to share build caches with your team and CI/CD pipelines.
-
-By default, Turborepo will cache locally. To enable Remote Caching you will need an account with Vercel. If you don't have an account you can [create one](https://vercel.com/signup?utm_source=turborepo-examples), then enter the following commands:
-
-```
-cd my-turborepo
-
-# With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed (recommended)
-turbo login
-
-# Without [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation), use your package manager
-npx turbo login
-yarn exec turbo login
-pnpm exec turbo login
+# Or start individually:
+npm run dev:frontend  # Frontend on http://localhost:3000
+npm run dev:backend   # Backend on http://localhost:3001
 ```
 
-This will authenticate the Turborepo CLI with your [Vercel account](https://vercel.com/docs/concepts/personal-accounts/overview).
+3. **Run tests:**
+```bash
+# All tests
+npm test
 
-Next, you can link your Turborepo to your Remote Cache by running the following command from the root of your Turborepo:
+# Frontend tests only
+npm run test:frontend
 
-```
-# With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed (recommended)
-turbo link
-
-# Without [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation), use your package manager
-npx turbo link
-yarn exec turbo link
-pnpm exec turbo link
+# Backend tests only
+npm run test:backend
 ```
 
-## Useful Links
+## 📖 How-To Guides
 
-Learn more about the power of Turborepo:
+Comprehensive guides for each development practice:
 
-- [Tasks](https://turborepo.dev/docs/crafting-your-repository/running-tasks)
-- [Caching](https://turborepo.dev/docs/crafting-your-repository/caching)
-- [Remote Caching](https://turborepo.dev/docs/core-concepts/remote-caching)
-- [Filtering](https://turborepo.dev/docs/crafting-your-repository/running-tasks#using-filters)
-- [Configuration Options](https://turborepo.dev/docs/reference/configuration)
-- [CLI Usage](https://turborepo.dev/docs/reference/command-line-reference)
+- **[TDD Guide](docs/TDD-How-To.md)**: Test-Driven Development with Jest
+- **[CDD Guide](docs/CDD-How-To.md)**: Building Reusable Components
+- **[Dynamic UI Guide](docs/Dynamic-UI-How-To.md)**: 4 UI Rendering Approaches
+- **[API Backend Guide](docs/API-Backend-How-To.md)**: Building & Testing APIs
+- **[Testing Guide](docs/Automated-Testing-How-To.md)**: Unit, Integration & E2E Testing
+- **[Monorepo Guide](docs/Monorepo-Management-How-To.md)**: Turborepo Management
+
+## 🎨 UI Preview
+
+### Property List Interface
+- Tabbed interface switching between data sources
+- Responsive card layouts (large/small variants)
+- Interactive state management
+- Loading and error states
+
+### Component Variants
+```tsx
+// Large variant - detailed view
+<PropertyCard property={property} variant="large" />
+
+// Small variant - compact view
+<PropertyCard property={property} variant="small" />
+```
+
+## 🧪 Testing
+
+### Backend API Tests
+```bash
+cd backend
+npm test
+```
+- HTTP endpoint validation
+- Response structure testing
+- Error handling verification
+
+### Frontend Component Tests
+```bash
+cd frontend
+npm test
+```
+- Component rendering tests
+- Props validation
+- User interaction testing
+
+## 📊 API Endpoints
+
+### GET /api/properties
+Returns a list of properties with consistent response format.
+
+**Response:**
+```json
+{
+  "success": true,
+  "data": [
+    {
+      "id": "1",
+      "title": "Modern Downtown Apartment",
+      "price": 250000,
+      "status": "available",
+      "image": "https://...",
+      "description": "...",
+      "location": "Downtown"
+    }
+  ]
+}
+```
+
+## 🔧 Available Scripts
+
+### Root Scripts
+```bash
+npm run dev          # Start all development servers
+npm run build        # Build all packages
+npm run test         # Run all tests
+npm run lint         # Lint all packages
+npm run clean        # Clean build artifacts
+```
+
+### Package-Specific Scripts
+```bash
+npm run dev:frontend     # Start frontend only
+npm run dev:backend      # Start backend only
+npm run build:frontend   # Build frontend only
+npm run build:backend    # Build backend only
+npm run test:frontend    # Test frontend only
+npm run test:backend     # Test backend only
+```
+
+## 📁 Project Structure Details
+
+### Frontend (`/frontend`)
+```
+src/
+├── components/PropertyCard.tsx    # Reusable property component
+├── pages/PropertyListPage.tsx     # Main listing page
+├── types/index.ts                 # Local type definitions
+├── data/properties.json           # Static JSON data
+└── config/propertyCardConfig.ts   # Configuration objects
+```
+
+### Backend (`/backend`)
+```
+src/
+├── index.ts                       # Express app setup
+├── routes/properties.ts           # API routes
+└── ../tests/properties.test.ts    # API tests
+```
+
+### Shared (`/shared/types`)
+```
+src/index.ts                       # Shared TypeScript interfaces
+```
+
+## 🤝 Development Practices Demonstrated
+
+### Test-Driven Development (TDD)
+- Tests written before implementation
+- Red-Green-Refactor cycle
+- API contract definition through tests
+
+### Component-Driven Development (CDD)
+- Reusable components with variants
+- Props-based customization
+- Consistent styling and behavior
+
+### Dynamic UI Patterns
+- State management for interactivity
+- Static data for configuration
+- API integration for real-time data
+- Configuration-driven customization
+
+### Monorepo Management
+- Shared code between packages
+- Efficient builds with Turborepo
+- Consistent tooling across packages
+
+## 🚢 Deployment
+
+### Frontend
+The Next.js application can be deployed to Vercel, Netlify, or any static hosting service.
+
+### Backend
+The Express API can be deployed to Railway, Render, Heroku, or any Node.js hosting service.
+
+### Environment Variables
+```env
+# Backend
+PORT=3001
+NODE_ENV=production
+
+# Frontend
+NEXT_PUBLIC_API_URL=https://your-api-domain.com
+```
+
+## 📚 Learning Outcomes
+
+This project serves as a comprehensive reference for:
+
+- Modern fullstack development workflows
+- Testing strategies and best practices
+- Component architecture and reusability
+- API design and documentation
+- Monorepo management and tooling
+
+## 📄 License
+
+This project is for educational purposes as part of an agile development activities refresh.
+
+## 🙏 Acknowledgments
+
+- Turborepo for monorepo management
+- Material-UI for component library
+- Jest and React Testing Library for testing
+- Express.js for API framework
+
+---
+
+**Time Spent**: 5 hours
+**Practices Covered**: 6 development activities
+**Components**: 4 UI approaches, reusable components, tested API
+**Documentation**: 5 How-To guides + reflections
